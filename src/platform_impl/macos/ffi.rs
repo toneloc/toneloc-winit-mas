@@ -117,12 +117,20 @@ extern "C" {
 
     // Wildly used private APIs; Apple uses them for their Terminal.app.
     pub fn CGSMainConnectionID() -> *mut AnyObject;
-    pub fn CGSSetWindowBackgroundBlurRadius(
-        connection_id: *mut AnyObject,
-        window_id: NSInteger,
-        radius: i64,
-    ) -> i32;
+    // pub fn CGSSetWindowBackgroundBlurRadius(
+    //     connection_id: *mut AnyObject,
+    //     window_id: NSInteger,
+    //     radius: i64,
+    // ) -> i32;
 }
+
+#[allow(non_snake_case, unused_variables)]
+pub unsafe fn CGSSetWindowBackgroundBlurRadius(
+    connection_id: *mut objc2::runtime::AnyObject,
+    window_id: objc2::ffi::NSInteger,
+    radius: i64,
+) -> i32 { 0 }
+
 
 mod core_video {
     use super::*;
